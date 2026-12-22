@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace blank.Pages;
@@ -13,7 +13,7 @@ public class IndexModel : PageModel
     }
 
     [BindProperty(SupportsGet=true)]
-    public string name { get; set; } = "world";
+    public string name { get; set; } = "MARTIN SISK";
 
     public void OnGet()
     {
