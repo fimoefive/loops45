@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -7,8 +7,33 @@
     <link rel="stylesheet" href="~/blank.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+    <img src="~/assets/profile.jpg" alt="Martin Sisk" class="profile-photo" />
+
+
 </head>
+
 <body>
+  <div>
+    <nav class="navbar">
+        <a class="nav-brand" asp-page="/Index">MARTIN</a>
+
+        <!-- Hidden checkbox controls the mobile menu toggle -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
+            <span></span>
+        </label>
+
+        <ul class="nav-menu">
+            <li><a asp-page="/Index">Home</a></li>
+            <li><a asp-page="/Bio">Bio</a></li>
+            <li><a asp-page="/Loops">Loops</a></li>
+            <li><a asp-page="/Math">Math</a></li>
+            <li><a asp-page="/CSharpPrograms">Programs</a></li>
+            <li><a asp-page="/Contact">Contact</a></li>
+        </ul>
+    </nav>
+</div>
     <div class="container">
         <main role="main">
       @RenderBody()

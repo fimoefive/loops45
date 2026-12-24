@@ -1,0 +1,139 @@
+  .profile-photo {
+    width: 220px;
+    height: auto;
+    border-radius: 12px;
+    margin-top: 1rem;
+}
+
+/* Navbar Container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e293b;
+    padding: 1rem 2rem;
+    position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Brand / Name */
+.nav-brand {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+/* Desktop Navigation Links */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.75rem;
+}
+
+.nav-menu li a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-menu li a:hover {
+    color: #38bdf8;
+}
+
+/* Hide Checkbox & Hamburger Icon on Desktop */
+.nav-toggle {
+    display: none;
+}
+
+.nav-toggle-label {
+    display: none;
+    cursor: pointer;
+    height: 24px;
+    width: 30px;
+    position: relative;
+    align-items: center;
+}
+
+/* Hamburger Lines */
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    display: block;
+    background-color: #ffffff;
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+.nav-toggle-label span::before {
+    content: '';
+    top: -8px;
+}
+
+.nav-toggle-label span::after {
+    content: '';
+    top: 8px;
+}
+
+/* Mobile Responsive Styles */
+ /*
+@media (max-width: 768px) {
+    .nav-toggle-label {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #1e293b;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        padding: 1rem 0;
+        text-align: center;
+        gap: 0;
+        border-top: 1px solid #334155;
+        z-index: 1000;
+    }
+
+    .nav-menu li {
+        padding: 0.75rem 0;
+    }
+
+    .nav-menu li a {
+        display: block;
+        width: 100%;
+    }
+
+    /* Show menu when checkbox is checked */
+     /*
+    .nav-toggle:checked ~ .nav-menu {
+        display: flex;
+    }
+
+    /* Animate hamburger into an 'X' */
+     /*
+    .nav-toggle:checked ~ .nav-toggle-label span {
+        background-color: transparent;
+    }
+
+    .nav-toggle:checked ~ .nav-toggle-label span::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+
+    .nav-toggle:checked ~ .nav-toggle-label span::after {
+        top: 0;
+        transform: rotate(-45deg);
+    }
+}
+*/

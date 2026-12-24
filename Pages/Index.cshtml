@@ -1,27 +1,10 @@
 @page
 @model IndexModel
-<header>
-    <nav class="navbar">
-        <a class="nav-brand" asp-page="/Index">MARTIN</a>
 
-        <!-- Hidden checkbox controls the mobile menu toggle -->
-        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
-        <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
-            <span></span>
-        </label>
-
-        <ul class="nav-menu">
-            <li><a asp-page="/Index">Home</a></li>
-            <li><a asp-page="/Bio">Bio</a></li>
-            <li><a asp-page="/Loops">Loops</a></li>
-            <li><a asp-page="/Math">Math</a></li>
-            <li><a asp-page="/CSharpPrograms">C# Programs</a></li>
-            <li><a asp-page="/Contact">Contact</a></li>
-        </ul>
-    </nav>
-</header>
 
 <div class="text-center">
-    <h1 class="display-4">Greetings, @ViewData["name"]!</h1>
-    <h1>Welcome to my space!</h1>
+    <h1 class="display-4">@ViewData["name"] Technical Site</h1>
+    <h1>Welcome to my projects space!</h1>
+   <img src="~/assets/Profile_suite.JPG" alt="Martin Sisk photo" class="profile-photo" />
 </div>
+

@@ -13,7 +13,7 @@ public class IndexModel : PageModel
     }
 
     [BindProperty(SupportsGet=true)]
-    public string name { get; set; } = "MARTIN SISK";
+    public string name { get; set; } = "Martin Sisk";
 
     public void OnGet()
     {
