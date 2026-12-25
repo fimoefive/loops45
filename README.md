@@ -10,9 +10,32 @@ To be able to fully understand and modify this project, you should know (or lear
 [ASP.NET](https://www.w3schools.com/asp/default.asp)
 [Razor](https://www.w3schools.com/asp/webpages_razor.asp)
 
-## 🔨 What's next?
+## 🔨 How to Build and Run Locally
 
-Customize this project to make it your own. Implement new features, modify existing ones, or integrate it with other technologies.
+If the `blank` executable is locked by a running process, follow these steps in your terminal to perform a clean rebuild:
+
+### 1. Stop any running `blank` or `dotnet` processes
+```bash
+pkill -9 blank; pkill -9 dotnet
+```
+
+### 2. Build the project to verify there are no errors
+```bash
+dotnet build
+```
+> **Expected output:** `Build succeeded. 0 Warning(s) 0 Error(s)`
+
+### 3. Start the compiled application in the background
+```bash
+nohup dotnet run --no-build --urls "http://localhost:3000" > log.out 2>&1 &
+```
+
+### 4. Verify the server is listening on port 3000
+```bash
+cat log.out
+```
+> **Expected output:** `Now listening on: http://localhost:3000`
+
 
 ## 🎨 Where to find everything?
 
