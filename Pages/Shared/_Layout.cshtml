@@ -8,9 +8,6 @@
     <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
-    <img src="~/assets/profile.jpg" alt="Martin Sisk" class="profile-photo" />
-
-
 </head>
 
 <body>
@@ -23,15 +20,56 @@
         <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
             <span></span>
         </label>
+<ul class="nav-menu">
+    <li><a asp-page="/Bio">Bio</a></li>
 
-        <ul class="nav-menu">
-            <li><a asp-page="/Index">Home</a></li>
-            <li><a asp-page="/Bio">Bio</a></li>
-            <li><a asp-page="/Loops">Loops</a></li>
-            <li><a asp-page="/Math">Math</a></li>
-            <li><a asp-page="/CSharpPrograms">Programs</a></li>
-            <li><a asp-page="/Contact">Contact</a></li>
+    <li class="dropdown">
+        <a asp-page="/Loops" class="dropdown-toggle">Loops ▾</a>
+        <ul class="dropdown-menu">
+            <li class="dropdown">
+                <a asp-page="/LOOPS/WHILE" class="dropdown-toggle">While Loops ▸</a>
+                <ul class="dropdown-menu submenu">
+                    <li><a asp-page="/LOOPS/WHILE/RocketLaunch">Rocket Launch</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a asp-page="/LOOPS/DOWHILE" class="dropdown-toggle">Do While ▸</a>
+                <ul class="dropdown-menu submenu">
+                    <li><a asp-page="/LOOPS/DOWHILE/DiceRoll">Dice Roll</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a asp-page="/LOOPS/FOR" class="dropdown-toggle">For Loops ▸</a>
+                <ul class="dropdown-menu submenu">
+                    <li><a asp-page="/LOOPS/FOR/NumberAnalyzer">Number Analyzer</a></li>
+                    <li><a asp-page="/LOOPS/FOR/FibonacciSequenceGenerator">Factorial &amp; Fibonacci Sequence Generator</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a asp-page="/LOOPS/NESTED" class="dropdown-toggle">Nested Loops ▸</a>
+                <ul class="dropdown-menu submenu">
+                    <li><a asp-page="/LOOPS/NESTED/EmojiBuilder">Emoji Builder</a></li>
+                </ul>
+            </li>
         </ul>
+    </li>
+
+    <li class="dropdown">
+        <a asp-page="/Math" class="dropdown-toggle">Math ▾</a>
+        <ul class="dropdown-menu">
+            <li><a asp-page="/MATH/TipBillSplitCalculator">Tip &amp; Bill Split Calculator</a></li>
+            <li><a asp-page="/MATH/DiscountPriceCal">Discount Price Calculator</a></li>
+            <li><a asp-page="/MATH/UnitConverter">Unit Converter</a></li>
+            <li><a asp-page="/MATH/AreaPerimeterCalculator">Area &amp; Perimeter Calculator</a></li>
+        </ul>
+    </li>
+
+    <li><a asp-page="/CSharpPrograms">Programs</a></li>
+    <li><a asp-page="/Contact">Contact</a></li>
+</ul>
     </nav>
 </div>
     <div class="container">

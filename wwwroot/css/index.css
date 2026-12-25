@@ -1,8 +1,16 @@
-  .profile-photo {
-    width: 220px;
+/* Page Content & Profile Photo */
+.text-center {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.profile-photo {
+    display: block;
+    margin: 1.5rem auto;
+    width: 240px;
+    max-width: 100%;
     height: auto;
     border-radius: 12px;
-    margin-top: 1rem;
 }
 
 /* Navbar Container */
@@ -83,8 +91,59 @@
     top: 8px;
 }
 
+/* Dropdown Container */
+.dropdown {
+    position: relative;
+}
+
+/* 1st-Level Dropdown (Drops downward under Loops / Math) */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #1e293b;
+    min-width: 210px;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    border-radius: 0 0 6px 6px;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+}
+
+/* 3rd-Level Flyout Submenu (Opens cleanly to the right without overlapping) */
+.dropdown-menu.submenu {
+    top: -1px;
+    left: 100%;
+    border-radius: 6px;
+    min-width: 230px;
+}
+
+/* Dropdown & Submenu Links */
+.dropdown-menu li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1.25rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #334155;
+    color: #38bdf8;
+}
+
+/* Direct-child (>) ensures ONLY the hovered level opens */
+.dropdown:hover > .dropdown-menu {
+    display: block;
+}
+
 /* Mobile Responsive Styles */
- /*
 @media (max-width: 768px) {
     .nav-toggle-label {
         display: flex;
@@ -115,13 +174,11 @@
     }
 
     /* Show menu when checkbox is checked */
-     /*
     .nav-toggle:checked ~ .nav-menu {
         display: flex;
     }
 
     /* Animate hamburger into an 'X' */
-     /*
     .nav-toggle:checked ~ .nav-toggle-label span {
         background-color: transparent;
     }
@@ -135,5 +192,41 @@
         top: 0;
         transform: rotate(-45deg);
     }
+
+    /* Mobile Responsive Dropdown & Submenu Stacking */
+    .dropdown-menu,
+    .dropdown-menu.submenu {
+        position: static;
+        background-color: #0f172a;
+        border: none;
+        box-shadow: none;
+        padding: 0.25rem 0;
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .dropdown-menu.submenu {
+        background-color: #020617;
+    }
+
+    .dropdown-menu li a {
+        justify-content: center;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        white-space: normal;
+    }
+    
+    /* Disable desktop hover flicker on mobile and use tap (.open) instead */
+    .dropdown:hover > .dropdown-menu {
+        display: none;
+    }
+
+    .dropdown.open > .dropdown-menu {
+        display: block;
+    }
+
+    /* Remove extra vertical padding on nested li items so menus stay compact */
+    .dropdown-menu li {
+        padding: 0.25rem 0;
+    }
 }
-*/
