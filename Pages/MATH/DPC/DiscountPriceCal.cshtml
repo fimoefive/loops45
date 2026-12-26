@@ -1,0 +1,69 @@
+@page
+@model blank.Pages.MATH.DPC.DiscountPriceCal
+@{
+    ViewData["Title"] = "Discount Price Calculator";
+}
+<link rel="stylesheet" href="~/css/math/discount_price_cal.css" />
+
+<section class="calculator-wrapper">
+    <div class="calc-card">
+        <header class="calc-header">
+            <h1>Discount Price Calculator</h1>
+            <p>Calculate your final sale price after discount and sales tax.</p>
+        </header>
+
+        <form method="post" class="calc-form">
+            <div class="form-group">
+                <label asp-for="OriginalPrice">Original Price</label>
+                <div class="input-addon-group">
+                    <span class="addon-prefix">$</span>
+                    <input asp-for="OriginalPrice" type="number" step="0.01" min="0" class="calc-input" placeholder="e.g., 0.00" required />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DiscountPercent">Discount Percentage</label>
+                <div class="input-addon-group">
+                    <input asp-for="DiscountPercent" type="number" step="0.1" min="0" max="100" class="calc-input" placeholder="e.g., 20" required />
+                    <span class="addon-suffix">%</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SalesTaxPercent">Sales Tax Rate</label>
+                <div class="input-addon-group">
+                    <input asp-for="SalesTaxPercent" type="number" step="0.01" min="0" max="100" class="calc-input" placeholder="e.g., 7.5" required />
+                    <span class="addon-suffix">%</span>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="submit" class="btn-primary">Calculate Price</button>
+                <a asp-page="/MATH/DPC/DiscountCalculator" class="btn-secondary">Reset</a>
+            </div>
+        </form>
+
+        @if (Model.HasCalculated)
+        {
+            <div class="result-panel" aria-live="polite">
+                <h2>Price Breakdown</h2>
+                <div class="result-row">
+                    <span>You Save:</span>
+                    <span class="result-value">-$@Model.DiscountAmount.ToString("F2")</span>
+                </div>
+                <div class="result-row">
+                    <span>Discounted Subtotal:</span>
+                    <span>$@Model.SalePriceBeforeTax.ToString("F2")</span>
+                </div>
+                <div class="result-row">
+                    <span>Sales Tax:</span>
+                    <span>+$@Model.TaxAmount.ToString("F2")</span>
+                </div>
+                <div class="result-row highlight">
+                    <span>Final Price:</span>
+                    <span class="result-value">$@Model.FinalPrice.ToString("F2")</span>
+                </div>
+            </div>
+        }
+    </div>
+</section>

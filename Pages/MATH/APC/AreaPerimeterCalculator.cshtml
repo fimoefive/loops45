@@ -1,0 +1,128 @@
+@page
+@model blank.Pages.MATH.APC.AreaPerimeterCalculator
+@{
+    ViewData["Title"] = "Area & Perimeter Calculator";
+}
+
+<link rel="stylesheet" href="~/css/math/area_perimeter_calculator.css" asp-append-version="true" />
+
+<section class="calculator-wrapper">
+    <div class="calc-card">
+        <header class="calc-header">
+            <h1>Area &amp; Perimeter Calculator</h1>
+            <p>Select a shape and enter its dimensions to calculate area and perimeter.</p>
+        </header>
+
+        <form method="post" class="calc-form" id="shapeForm">
+            <!-- Shape Selector Pills -->
+            <div class="form-group">
+                <label>Choose a Shape</label>
+                <div class="pill-group">
+                    <label class="pill-option">
+                        <input type="radio" asp-for="SelectedShape" value="Circle" onchange="updateShapeFields()" checked="@(Model.SelectedShape == "Circle" || string.IsNullOrEmpty(Model.SelectedShape))" />
+                        <span>Circle</span>
+                    </label>
+                    <label class="pill-option">
+                        <input type="radio" asp-for="SelectedShape" value="Rectangle" onchange="updateShapeFields()" checked="@(Model.SelectedShape == "Rectangle")" />
+                        <span>Rectangle</span>
+                    </label>
+                    <label class="pill-option">
+                        <input type="radio" asp-for="SelectedShape" value="Triangle" onchange="updateShapeFields()" checked="@(Model.SelectedShape == "Triangle")" />
+                        <span>Triangle</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Circle Inputs -->           
+            <div id="circle-fields" class="shape-inputs">
+                <div class="form-group">
+                    <label asp-for="Radius">Radius (r)</label>
+                    <div class="input-addon-group">
+                        <input asp-for="Radius" type="number" step="any" min="0.01" class="calc-input" placeholder="Enter radius" />
+                        <span class="addon-suffix">units</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rectangle Inputs -->
+            <div id="rectangle-fields" class="shape-inputs" style="display: none;">
+                <div class="form-group">
+                    <label asp-for="Length">Length (l)</label>
+                    <div class="input-addon-group">
+                        <input asp-for="Length" type="number" step="any" min="0.01" class="calc-input" placeholder="Enter length" />
+                        <span class="addon-suffix">units</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Width">Width (w)</label>
+                    <div class="input-addon-group">
+                        <input asp-for="Width" type="number" step="any" min="0.01" class="calc-input" placeholder="Enter width" />
+                        <span class="addon-suffix">units</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Triangle Inputs (Base, Height, and Sides for Perimeter) -->
+            <div id="triangle-fields" class="shape-inputs" style="display: none;">
+                <div class="form-group">
+                    <label asp-for="Base">Base (Side A)</label>
+                    <div class="input-addon-group">
+                        <input asp-for="Base" type="number" step="any" min="0.01" class="calc-input" placeholder="Enter base length" />
+                        <span class="addon-suffix">units</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Height">Height (h)</label>
+                    <div class="input-addon-group">
+                        <input asp-for="Height" type="number" step="any" min="0.01" class="calc-input" placeholder="Enter height" />
+                        <span class="addon-suffix">units</span>
+                    </div>
+                </div>
+                <div class="two-col-grid">
+                    <div class="form-group">
+                        <label asp-for="SideB">Side B</label>
+                        <input asp-for="SideB" type="number" step="any" min="0.01" class="calc-input standalone-input" placeholder="Side B" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="SideC">Side C</label>
+                        <input asp-for="SideC" type="number" step="any" min="0.01" class="calc-input standalone-input" placeholder="Side C" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="btn-row">
+                <button type="submit" class="btn-primary">Calculate</button>
+                <a asp-page="/MATH/APC/AreaPerimeterCalculator" class="btn-secondary">Reset</a>
+            </div>
+        </form>
+
+        <!-- Result Panel -->
+        @if (Model.HasCalculated)
+        {
+            <div class="result-panel" aria-live="polite">
+                <h2>@Model.SelectedShape Results</h2>
+                <div class="result-row highlight">
+                    <span>Area:</span>
+                    <span class="result-value">@Model.Area.ToString("F2") sq units</span>
+                </div>
+                <div class="result-row highlight">
+                    <span>@(Model.SelectedShape == "Circle" ? "Circumference:" : "Perimeter:")</span>
+                    <span class="result-value">@Model.Perimeter.ToString("F2") units</span>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<script>
+    function updateShapeFields() {
+        const selected = document.querySelector('input[name="SelectedShape"]:checked')?.value || 'Circle';
+
+        document.getElementById('circle-fields').style.display = selected === 'Circle' ? 'flex' : 'none';
+        document.getElementById('rectangle-fields').style.display = selected === 'Rectangle' ? 'flex' : 'none';
+        document.getElementById('triangle-fields').style.display = selected === 'Triangle' ? 'flex' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateShapeFields);
+</script>

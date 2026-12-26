@@ -1,0 +1,44 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace blank.Pages.MATH.DPC
+{
+    public class DiscountPriceCal : PageModel
+     {
+        [BindProperty]
+        public double? OriginalPrice { get; set; }
+        [BindProperty]
+        public double? DiscountPercent { get; set; }
+        [BindProperty]
+        public double? SalesTaxPercent { get; set; }
+
+        public bool HasCalculated { get; set; }
+        public double SalePriceBeforeTax { get; set; }
+        public double TaxAmount {get; set; }
+        public double DiscountAmount { get; set; }
+        public double FinalPrice { get; set; }
+
+        public void OnGet()
+        {
+            HasCalculated = false;
+        }
+
+        public void OnPost()
+        {
+            if (!OriginalPrice.HasValue || OriginalPrice.Value < 0 ||
+                !DiscountPercent.HasValue || DiscountPercent.Value < 0 ||
+                !SalesTaxPercent.HasValue || SalesTaxPercent.Value < 0)
+            {
+                HasCalculated = false;
+                return;
+            }
+
+            DiscountAmount = System.Math.Round(OriginalPrice.Value * (DiscountPercent.Value / 100.0), 2);
+            SalePriceBeforeTax = System.Math.Round(OriginalPrice.Value - DiscountAmount, 2);
+            TaxAmount = System.Math.Round(SalePriceBeforeTax * (SalesTaxPercent.Value / 100.0), 2);
+            FinalPrice = System.Math.Round(SalePriceBeforeTax + TaxAmount, 2);
+            HasCalculated = true;
+        }
+
+    }
+}

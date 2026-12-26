@@ -1,0 +1,83 @@
+@page
+@model blank.Pages.MATH.TBSC.TipBillSplitCalculator
+@{
+    ViewData["Title"] = "Tip & Bill Split Calculator";
+}
+<link rel="stylesheet" href="~/css/math/tipBill_split_calculator.css" />
+
+<section class="calculator-wrapper">
+    <div class="calc-card">
+        <header class="calc-header">
+            <h1>Tip &amp; Bill Split Calculator</h1>
+            <p>Calculate gratuity and split the total evenly across your group.</p>
+        </header>
+
+        <form method="post" class="calc-form">
+            <div class="form-group">
+                <label asp-for="BillAmount">Bill Amount</label>
+                <div class="input-addon-group">
+                    <span class="addon-prefix">$</span>
+                    <input asp-for="BillAmount" type="number" step="0.01" min="0.01" class="calc-input" placeholder="0.00" required />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Select Tip Percentage</label>
+                <div class="pill-group">
+                    <label class="pill-option">
+                        <input type="radio" asp-for="TipPercent" value="15" checked />
+                        <span>15%</span>
+                    </label>
+                    <label class="pill-option">
+                        <input type="radio" asp-for="TipPercent" value="18" />
+                        <span>18%</span>
+                    </label>
+                    <label class="pill-option">
+                        <input type="radio" asp-for="TipPercent" value="20" />
+                        <span>20%</span>
+                    </label>
+                    <label class="pill-option">
+                        <input type="radio" asp-for="TipPercent" value="22" />
+                        <span>22%</span>
+                    </label>
+                                        <label class="pill-option">
+                        <input type="radio" asp-for="TipPercent" value="25" />
+                        <span>25%</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NumberOfPeople">Number of People</label>
+                <div class="input-addon-group">
+                    <input asp-for="NumberOfPeople" type="number" min="1" max="100" class="calc-input" value="1" required />
+                    <span class="addon-suffix">People</span>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="submit" class="btn-primary">Calculate Split</button>
+                <a asp-page="/Math/TipCalculator" class="btn-secondary">Reset</a>
+            </div>
+        </form>
+
+        @if (Model.HasCalculated)
+        {
+            <div class="result-panel" aria-live="polite">
+                <h2>Bill Summary</h2>
+                <div class="result-row">
+                    <span>Tip Amount (@Model.TipPercent%):</span>
+                    <span>$@Model.TipAmount.ToString("F2")</span>
+                </div>
+                <div class="result-row">
+                    <span>Total Bill (with Tip):</span>
+                    <span>$@Model.TotalBill.ToString("F2")</span>
+                </div>
+                <div class="result-row highlight">
+                    <span>Cost Per Person:</span>
+                    <span class="result-value">$@Model.CostPerPerson.ToString("F2")</span>
+                </div>
+            </div>
+        }
+    </div>
+</section>
