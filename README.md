@@ -25,9 +25,9 @@ dotnet build
 ```
 > **Expected output:** `Build succeeded. 0 Warning(s) 0 Error(s)`
 
-### 3. Start the compiled application in the background
+### 3. Start the compiled application in the background using the newly built binary (reading http://0.0.0.0:3000 from launchSettings.json) and writes all logs to log.out
 ```bash
-nohup dotnet run --no-build --urls "http://localhost:3000" > log.out 2>&1 &
+nohup dotnet run --no-build > log.out 2>&1 &
 ```
 
 ### 4. Verify the server is listening on port 3000
