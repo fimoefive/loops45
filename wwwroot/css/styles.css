@@ -1,5 +1,57 @@
 h1 {
   text-align: center;
   font-family: "Source Sans Pro", sans-serif;
-  font-weight: normal;
+  font-weight: bold;
+}
+ /* =========================================================
+   Ocean-Tech Global Theme & Layout Styling (wwwroot/css/styles.css)
+   Formatted for Pages/Shared/_Layout.cshtml
+   ========================================================= */
+
+:root {
+    --ocean-abyss: #090f1d;
+    --ocean-deep: #0f172a;
+    --ocean-surface: #1e293b;
+    --ocean-hover: #334155;
+    --ocean-card: rgba(30, 41, 59, 0.72);
+    --cyan-glow: #38bdf8;
+    --teal-accent: #2dd4bf;
+    --text-primary: #f1f5f9;
+    --text-secondary: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border-subtle: rgba(56, 189, 248, 0.18);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Deep Ocean Gradient + Subtle Technical Circuit Grid */
+body {
+    background-color: var(--ocean-abyss);
+    background-image:
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, var(--ocean-deep) 0%, var(--ocean-abyss) 100%);
+    background-size:
+        100% 100%,
+        100% 100%,
+        36px 36px,
+        36px 36px,
+        100% 100%;
+    background-attachment: fixed;
 }

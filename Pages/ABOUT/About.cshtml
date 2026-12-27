@@ -1,0 +1,37 @@
+@page
+@model blank.Pages.ABOUT.AboutModel
+@{
+    ViewData["Title"] = "About";
+}
+
+<section class="about-wrapper">
+    <header class="about-header text-center">
+        <h1 class="display-4">About @ViewData["name"]</h1>
+        <p class="lead">C# &amp; ASP.NET Core Razor Pages Portfolio</p>
+    </header>
+
+    <div class="about-card">
+        <h2>Overview</h2>
+        <p>
+            Welcome to <strong>@ViewData["name"]</strong>! This web application showcases interactive C# programs,
+            loop exercises, and math utilities built with ASP.NET Core and Razor Pages.
+        </p>
+
+        <h2>What You'll Find Here</h2>
+        <ul>
+            <li><strong>C# Loops:</strong> Interactive demonstrations of <code>while</code>, <code>do...while</code>, <code>for</code>, and nested loops.</li>
+            <li><strong>Math Calculators:</strong> Practical tools for discounts, unit conversions, tip splitting, and geometry.</li>
+            <li><strong>Clean Architecture:</strong> Modular Razor Pages with separated CSS styling and C# <code>PageModel</code> backends.</li>
+        </ul>
+    </div>
+
+    <div class="about-card">
+        <h2>Contact &amp; Links</h2>
+        <p>Connect or explore the source code using the links below:</p>
+        <ul class="contact-links">
+            <li><strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noopener noreferrer">https://github.com</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">https://linkedin.com</a></li>
+            <li><strong>Email:</strong> <a href="mailto:you@example.com">you@example.com</a></li>
+        </ul>
+    </div>
+</section>

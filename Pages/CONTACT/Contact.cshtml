@@ -1,0 +1,82 @@
+@page
+@model blank.Pages.CONTACT.ContactModel
+@{
+    ViewData["Title"] = "CONTACT";
+}
+
+<link rel="stylesheet" href="~/css/contact/contact.css" asp-append-version="true" />
+
+<section class="contact-wrapper">
+    <header class="contact-header text-center">
+        <h1 class="display-4">@ViewData["name"] Contact Information</h1>
+        <p class="subtitle">Welcome to Contact Links!</p>
+    </header>
+
+    <div class="profile-photo-wrapper">
+        <img src="~/assets/Profile_suite.JPG" alt="Martin Logo" class="profile-photo" />
+    </div>
+    <!-- Dedicated Message Form Card -->
+    <div class="message-card">
+        <div class="form-title-block text-center">
+            <span class="section-badge">MESSAGES</span>
+            <h2>Send a Message</h2>
+            <p>Have a question or feedback? Fill out the form below.</p>
+        </div>
+
+        @if (Model.MessageSent)
+        {
+            <div class="alert-success" role="alert" aria-live="polite">
+                <strong>Thank you, @Model.SenderName!</strong> Your message has been received.
+            </div>
+        }
+
+        <form method="post" class="contact-form">
+            <div class="form-group">
+                <label asp-for="SenderName">Your Name</label>
+                <input asp-for="SenderName" type="text" class="form-input" placeholder="Enter your name" required />
+                <span asp-validation-for="SenderName" class="validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SenderEmail">Email Address</label>
+                <input asp-for="SenderEmail" type="email" class="form-input" placeholder="you@example.com" required />
+                <span asp-validation-for="SenderEmail" class="validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Subject">Subject</label>
+                <input asp-for="Subject" type="text" class="form-input" placeholder="What is this regarding?" required />
+                <span asp-validation-for="Subject" class="validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MessageBody">Message</label>
+                <textarea asp-for="MessageBody" rows="5" class="form-textarea" placeholder="Write your message here..." required></textarea>
+                <span asp-validation-for="MessageBody" class="validation-error"></span>
+            </div>
+
+            <div class="btn-row">
+                <button type="submit" class="btn-primary">Send Message</button>
+                <a asp-page="/CONTACT/Contact" class="btn-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+        <!-- Contact Links Card -->
+    <div class="contact-card">
+        <h2>Direct Links</h2>
+        <ul class="contact-links">
+            <li>
+                <strong>Email:</strong>
+                <a href="mailto:you@example.com">you@example.com</a>
+            </li>
+            <li>
+                <strong>GitHub:</strong>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a>
+            </li>
+            <li>
+                <strong>LinkedIn:</strong>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">linkedin.com</a>
+            </li>
+        </ul>
+    </div>
+</section>
