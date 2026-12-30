@@ -2,12 +2,37 @@
 @model IndexModel
 
 <div class="text-center">
-    <h1 class="display-4">Technical Site</h1>
-    <p>Welcome to my projects space!</p>
+    <span class="hero-badge">ASP.NET CORE • C# • RAZOR PAGES</span>
+    <h1 class="hero-title">Technical Site</h1>
+    <p class="hero-subtitle">Welcome to my projects space!</p>
 
     <a class="hero-brand" asp-page="/Index">
         <img src="~/assets/image_logo2.png" alt="Martin Logo" class="hero-logo" />
-        <span>Martin Sisk</span>
+        <span class="hero-name">Martin Sisk</span>
     </a>
+    
 </div>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-sync-alt" aria-hidden="true"></i></div>
+        <h2>C# Loop Demos</h2>
+        <p>Interactive examples of <code>while</code>, <code>do...while</code>, <code>for</code>, and nested loops—including Dice Roll, Rocket Launch, and Emoji Builder.</p>
+        <a asp-page="/LOOPS/FOR/NumberAnalyzer" class="feature-link">Try Number Analyzer →</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-calculator" aria-hidden="true"></i></div>
+        <h2>Math Calculators</h2>
+        <p>Practical C# arithmetic tools for splitting tips, calculating discounts, converting units, and solving shape geometry.</p>
+        <a asp-page="/MATH/TBSC/TipBillSplitCalculator" class="feature-link">Open Tip Calculator →</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-code-branch" aria-hidden="true"></i></div>
+        <h2>Upcoming Programs</h2>
+        <p>Explore full-stack C# applications currently in active development and scheduled for upcoming release.</p>
+        <a asp-page="/PROGRAMS/Programs" class="feature-link">View Roadmap →</a>
+    </div>
+</section>
 
