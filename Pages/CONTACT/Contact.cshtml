@@ -8,7 +8,7 @@
 
 <section class="contact-wrapper">
     <header class="contact-header text-center">
-        <h1 class="display-4">@ViewData["name"] Contact Information</h1>
+        <h1 class="display-4">@ViewData["name"]</h1>
         <p class="subtitle">Welcome to the Contact Page!</p>
     </header>
 
@@ -57,7 +57,7 @@
 
             <div class="btn-row">
                 <button type="submit" class="btn-primary">Send Message</button>
-                <a asp-page="/CONTACT/Contact" class="btn-secondary">Clear</a>
+                <button type="reset" class="btn-secondary" onclick="window.location.href='/CONTACT/Contact'">Clear</button>
             </div>
         </form>
     </div>

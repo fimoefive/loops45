@@ -14,7 +14,7 @@ namespace blank.Pages.CONTACT
         }
 
         [BindProperty(SupportsGet = true)]
-        public string Name { get; set; } = "MARTIN SISK";
+        public string Name { get; set; } = "Get In Touch";
 
         [BindProperty]
         [Required(ErrorMessage = "Please enter your name.")]
