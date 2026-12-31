@@ -3,31 +3,71 @@
 @{
     ViewData["Title"] = "About";
 }
+<link rel="stylesheet" href="~/css/about/about.css" asp-append-version="true" />
 
 <section class="about-wrapper">
-    <header class="about-header text-center">
-        <h1 class="display-4">About @ViewData["name"]</h1>
+    <header class="about-header">
+        <span class="about-badge">DEVELOPER PROFILE</span>
+        <h1>About @(ViewData["name"] ?? "Martin Sisk")</h1>
         <p class="lead">C# &amp; ASP.NET Core Razor Pages Portfolio</p>
     </header>
 
+  <!-- Main Overview Card -->
     <div class="about-card">
-        <h2>Overview</h2>
+        <h2><i class="fas fa-laptop-code section-icon" aria-hidden="true"></i> Overview</h2>
         <p>
-            Welcome to <strong>@ViewData["name"]</strong>! This web application showcases interactive C# programs,
+            Welcome to <strong>@(ViewData["name"] ?? "Martin Sisk")</strong>! This web application showcases interactive C# programs,
             loop exercises, and math utilities built with ASP.NET Core and Razor Pages.
         </p>
 
-        <h2>What You'll Find Here</h2>
-        <ul>
-            <li><strong>C# Loops:</strong> Interactive demonstrations of <code>while</code>, <code>do...while</code>, <code>for</code>, and nested loops.</li>
-            <li><strong>Math Calculators:</strong> Practical tools for discounts, unit conversions, tip splitting, and geometry.</li>
-            <li><strong>Clean Architecture:</strong> Modular Razor Pages with separated CSS styling and C# <code>PageModel</code> backends.</li>
-        </ul>
+        <div class="tech-pills">
+            <span class="tech-pill">C# / .NET 7</span>
+            <span class="tech-pill">ASP.NET Core</span>
+            <span class="tech-pill">Razor Pages</span>
+            <span class="tech-pill">HTML5 &amp; CSS3</span>
+        </div>
+
+        <h2><i class="fas fa-layer-group section-icon" aria-hidden="true"></i> What You'll Find Here</h2>
+         <div class="highlights-grid">
+            <div class="highlight-item">
+                <div class="highlight-title">
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                    <strong>C# Loops</strong>
+                </div>
+                <p>Interactive demonstrations of <code>while</code>, <code>do...while</code>, <code>for</code>, and nested loops.</p>
+            </div>
+
+            <div class="highlight-item">
+                <div class="highlight-title">
+                    <i class="fas fa-calculator" aria-hidden="true"></i>
+                    <strong>Math Calculators</strong>
+                </div>
+                <p>Practical tools for discounts, unit conversions, tip splitting, and geometry.</p>
+            </div>
+
+            <a class="highlight-item highlight-link-card" href="https://github.com/fimoefive/loops45">
+                <div class="highlight-title">
+                    <i class="fas fa-cubes" aria-hidden="true"></i>
+                    <strong>Clean Architecture</strong>
+                </div>
+                <p>Modular Razor Pages with separated CSS styling and C# <code>PageModel</code> backends.</p>
+            </a>
+
+            <a class="highlight-item highlight-link-card" asp-page="Pages/PROGRAMS/ProgramsMenu">
+                <div class="highlight-title">
+                    <i class="fas fa-folder-open" aria-hidden="true"></i>
+                    <strong>Programs Menu</strong>
+                </div>
+                <p>Direct access to full-stack C# applications I built solo alongside collaborative group projects I co-authored.</p>
+            </a>
+        </div>
     </div>
 
-    <div class="about-card">
+    <!-- Contact & Social Links Card -->
+    <div class="about-card links-card">
         <h2>Contact &amp; Links</h2>
-        <p>Connect or explore the source code using the links below:</p>
+        <p class="links-subtext">Connect or explore the source code using the links below:</p>
+
         <ul class="contact-links">
             <li>
                 <a href="https://martinpersonalbio.netlify.app/" target="_blank" rel="noopener noreferrer">
@@ -54,5 +94,9 @@
                 </a>
             </li>
         </ul>
+
+        <div class="about-cta">
+            <a asp-page="/CONTACT/Contact" class="btn-about-primary">Send a Direct Message</a>
+        </div>
     </div>
 </section>
