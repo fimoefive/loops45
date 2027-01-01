@@ -26,6 +26,9 @@ namespace blank.Pages.MATH.UC
         public void OnGet()
         {
             HasConverted = false;
+
+            // Log standard page load
+            _logger.LogInformation("Unit Converter app visited at {Timestamp}.", DateTime.UtcNow);
         }
 
         public void OnPost()
@@ -33,6 +36,9 @@ namespace blank.Pages.MATH.UC
             if (!double.TryParse(InputValue, out double parsedValue))
             {
                 HasConverted = false;
+                
+                // Log standard page load
+                _logger.LogInformation("Tip Bill Split Calculator app visited at {Timestamp} with HasCalculated: {HasCalculated}", DateTime.UtcNow, HasConverted);
                 return;
             }
 
@@ -80,6 +86,8 @@ namespace blank.Pages.MATH.UC
             }
 
             HasConverted = true;
+             // Logger
+            _logger.LogInformation("POST: Logger for HasConverted: {HasConverted}", HasConverted);
         }
     }
 }

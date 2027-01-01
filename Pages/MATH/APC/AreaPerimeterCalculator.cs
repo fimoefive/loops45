@@ -43,6 +43,9 @@ namespace blank.Pages.MATH.APC
         public void OnGet()
         {
             HasCalculated = false;
+            
+            // Log standard page load
+            _logger.LogInformation("Area Perimeter Calculator app visited at {Timestamp} with HasCalculated: {HasCalculated}", DateTime.UtcNow, HasCalculated);
         }
 
         public void OnPost()

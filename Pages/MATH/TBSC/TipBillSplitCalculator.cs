@@ -19,9 +19,19 @@ namespace blank.Pages.MATH.TBSC
         public double CostPerPerson { get; set; }
         public bool HasCalculated { get; set; }
 
+        private readonly ILogger<TipBillSplitCalculator> _logger;
+
+        public TipBillSplitCalculator(ILogger<TipBillSplitCalculator> logger)
+        {
+            _logger = logger;
+        }
+
         public void OnGet()
         {
             HasCalculated = false; 
+
+            // Log standard page load
+            _logger.LogInformation("Tip Bill Split Calculator app visited at {Timestamp}.", DateTime.UtcNow);
         }
 
         public void OnPost()
@@ -29,6 +39,9 @@ namespace blank.Pages.MATH.TBSC
             if (!BillAmount.HasValue || BillAmount.Value <= 0 || NumberOfPeople < 1)
             {
                 HasCalculated = false;
+            
+                // Log standard page load
+                _logger.LogInformation("Tip Bill Split Calculator app visited at {Timestamp} with HasCalculated: {HasCalculated}", DateTime.UtcNow, HasCalculated);
                 return;
             }
 
@@ -36,6 +49,9 @@ namespace blank.Pages.MATH.TBSC
             TotalBill = System.Math.Round(BillAmount.Value + TipAmount, 2);
             CostPerPerson = System.Math.Round(TotalBill / NumberOfPeople, 2);
             HasCalculated = true;
+            
+            // Logger
+            _logger.LogInformation("POST: Logger for TipAmount: {TipAmount}, TotalBill: {TotalBill}, CostPerPerson: {CostPerPerson}  HasCalculated: {HasCalculated}", TipAmount, TotalBill, CostPerPerson, HasCalculated);
         }
 
     }

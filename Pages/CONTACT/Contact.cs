@@ -38,7 +38,16 @@ namespace blank.Pages.CONTACT
         public void OnGet()
         {
             ViewData["name"] = string.IsNullOrWhiteSpace(Name) ? "MARTIN SISK" : Name;
+
+            // Log a warning if a blank query string ? Name= was passed
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                _logger.LogWarning("Contact page loaded with an empty Name parameter; defaulting to 'MARTIN SISK'.");
+            }
             MessageSent = false;
+
+            // Log standard page load
+            _logger.LogInformation("Contact page visited at {Timestamp} with Name: {Name}", DateTime.UtcNow, Name);
         }
 
         public IActionResult OnPost()
@@ -47,12 +56,17 @@ namespace blank.Pages.CONTACT
 
             if (!ModelState.IsValid)
             {
+                // Log validation failures for  incomplete or invalid form submissions
+                _logger.LogWarning("Contact form submission failed validation at {Timestamp} for {Email}.",
+                    DateTime.UtcNow, SenderEmail);
+
                 MessageSent = false;
                 return Page();
             }
-
-            _logger.LogInformation("Contact message received from {Name} ({Email}): {Subject}",
-                SenderName, SenderEmail, Subject);
+            
+            // Existing submission log (also captures MessageBody if you want to read messages in log.out)
+            _logger.LogInformation("Contact message received from {Name} ({Email}) - Subject: {Subject} | Body: {MessageBody}",
+                SenderName, SenderEmail, Subject, MessageBody);
 
             MessageSent = true;
             return Page();

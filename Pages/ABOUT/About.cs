@@ -18,6 +18,15 @@ namespace blank.Pages.ABOUT
         public void OnGet()
         {
             ViewData["name"] = string.IsNullOrWhiteSpace(Name) ? "Technical APPs" : Name;
+            
+            // Log a warning if a blank query string ? Name= was passed
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                _logger.LogWarning("About page loaded with an empty Name parameter; defaulting to 'Technical APPs'.");
+            }
+
+            // Log standard page load
+            _logger.LogInformation("About page visited at {Timestamp} with Name: {Name}", DateTime.UtcNow, Name);
         }
     }
 }
