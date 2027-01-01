@@ -43,7 +43,7 @@ namespace blank.Pages.MATH.DPC
                 return;
 
             // NULL Logger
-            _logger.LogInformation("POST: NULL Logger for DiscountAmount: {DiscountAmount}, SalePriceBeforeTax: {SalePriceBeforeTax}, TaxAmount: {TaxAmount}, FinalPrice: {FinalPrice} HasCalculated: {HasCalculated}", DiscountAmount, SalePriceBeforeTax, TaxAmount, FinalPrice, HasCalculated);
+            // _logger.LogInformation("POST: NULL Logger for DiscountAmount: {DiscountAmount}, SalePriceBeforeTax: {SalePriceBeforeTax}, TaxAmount: {TaxAmount}, FinalPrice: {FinalPrice} HasCalculated: {HasCalculated}", DiscountAmount, SalePriceBeforeTax, TaxAmount, FinalPrice, HasCalculated);
             }
 
             DiscountAmount = System.Math.Round(OriginalPrice.Value * (DiscountPercent.Value / 100.0), 2);
