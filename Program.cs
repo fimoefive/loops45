@@ -27,7 +27,7 @@ builder.Host.UseSerilog((context, services, configuration) =>
         .ReadFrom.Configuration(context.Configuration)
         .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
         .WriteTo.File(
-            path: "logs/log-.txt",
+            path: "logs/logs.txt",
             rollingInterval: RollingInterval.Day,
             retainedFileCountLimit: 14,
             shared: true);
