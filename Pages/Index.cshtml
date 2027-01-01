@@ -1,5 +1,8 @@
 @page
 @model IndexModel
+@{
+    ViewData["Title"] = "TECHNICAL SITE";
+ }
 
 <div class="text-center">
     <span class="hero-badge">ASP.NET CORE • C# • RAZOR PAGES</span>
@@ -8,7 +11,7 @@
 
     <a class="hero-brand" asp-page="/Index">
         <img src="~/assets/image_logo2.png" alt="Martin Logo" class="hero-logo" />
-        <span class="hero-name">Martin Sisk</span>
+        <span class="hero-name">@ViewData["name"]</span>
     </a>
     
 </div>

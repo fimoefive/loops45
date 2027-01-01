@@ -18,6 +18,13 @@ namespace blank.Pages.MATH.DPC
         public double DiscountAmount { get; set; }
         public double FinalPrice { get; set; }
 
+        private readonly ILogger<DiscountPriceCal> _logger;
+
+        public DiscountPriceCal(ILogger<DiscountPriceCal> logger)
+        {
+            _logger = logger;
+        }
+
         public void OnGet()
         {
             HasCalculated = false;

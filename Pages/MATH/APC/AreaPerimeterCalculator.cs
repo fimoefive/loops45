@@ -33,6 +33,13 @@ namespace blank.Pages.MATH.APC
         public double Area { get; set; }
         public double Perimeter { get; set; }
 
+        private readonly ILogger<AreaPerimeterCalculator> _logger;
+
+        public AreaPerimeterCalculator(ILogger<AreaPerimeterCalculator> logger)
+        {
+            _logger = logger;
+        }
+
         public void OnGet()
         {
             HasCalculated = false;

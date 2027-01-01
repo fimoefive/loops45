@@ -16,6 +16,13 @@ namespace blank.Pages.MATH.UC
         public string ToUnitLabel { get; set; } = string.Empty;
         public double ConvertedValue { get; set; }
 
+        private readonly ILogger<UnitConverterModel> _logger;
+
+        public UnitConverterModel(ILogger<UnitConverterModel> logger)
+        {
+            _logger = logger;
+        }
+
         public void OnGet()
         {
             HasConverted = false;
