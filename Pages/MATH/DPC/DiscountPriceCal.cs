@@ -28,9 +28,7 @@ namespace blank.Pages.MATH.DPC
         public void OnGet()
         {
             HasCalculated = false;
-
-            // Log standard page load
-            _logger.LogInformation("Discount Price Calculator app visited at {Timestamp} with HasCalculated: {HasCalculated}", DateTime.UtcNow, HasCalculated);
+            _logger.LogInformation("Discount Price Calculator app visited with HasCalculated: ", HasCalculated);
         }
 
         public void OnPost()
@@ -40,10 +38,10 @@ namespace blank.Pages.MATH.DPC
                 !SalesTaxPercent.HasValue || SalesTaxPercent.Value < 0)
             {
                 HasCalculated = false;
+                _logger.LogWarning("Discount Price validation failed: OriginalPrice={OriginalPrice}, DiscountPercent={DiscountPercent}, SalesTaxPercent={SalesTaxPercent}, HasCalculated={HasCalculated}",
+                        OriginalPrice, DiscountPercent, SalesTaxPercent, HasCalculated);
                 return;
 
-            // NULL Logger
-            // _logger.LogInformation("POST: NULL Logger for DiscountAmount: {DiscountAmount}, SalePriceBeforeTax: {SalePriceBeforeTax}, TaxAmount: {TaxAmount}, FinalPrice: {FinalPrice} HasCalculated: {HasCalculated}", DiscountAmount, SalePriceBeforeTax, TaxAmount, FinalPrice, HasCalculated);
             }
 
             DiscountAmount = System.Math.Round(OriginalPrice.Value * (DiscountPercent.Value / 100.0), 2);
@@ -51,8 +49,10 @@ namespace blank.Pages.MATH.DPC
             TaxAmount = System.Math.Round(SalePriceBeforeTax * (SalesTaxPercent.Value / 100.0), 2);
             FinalPrice = System.Math.Round(SalePriceBeforeTax + TaxAmount, 2);
             HasCalculated = true;
-             // Logger
-            _logger.LogInformation("POST: Logger for DiscountAmount: {DiscountAmount}, SalePriceBeforeTax: {SalePriceBeforeTax}, TaxAmount: {TaxAmount}, FinalPrice: {FinalPrice} HasCalculated: {HasCalculated}", DiscountAmount, SalePriceBeforeTax, TaxAmount, FinalPrice, HasCalculated);
+
+            _logger.LogInformation(
+                "Discount Price calculated: OriginalPrice={OriginalPrice}, DiscountPercent={DiscountPercent}, SalesTaxPercent={SalesTaxPercent}, HasCalculated={HasCalculated}",
+                OriginalPrice, DiscountPercent, SalesTaxPercent, HasCalculated);
         }
 
     }

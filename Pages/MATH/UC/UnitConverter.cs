@@ -26,9 +26,7 @@ namespace blank.Pages.MATH.UC
         public void OnGet()
         {
             HasConverted = false;
-
-            // Log standard page load
-            _logger.LogInformation("Unit Converter app visited at {Timestamp}.", DateTime.UtcNow);
+            _logger.LogInformation("Unit Converter app visited.");
         }
 
         public void OnPost()
@@ -36,9 +34,7 @@ namespace blank.Pages.MATH.UC
             if (!double.TryParse(InputValue, out double parsedValue))
             {
                 HasConverted = false;
-                
-                // Log standard page load
-                _logger.LogInformation("Tip Bill Split Calculator app visited at {Timestamp} with HasCalculated: {HasCalculated}", DateTime.UtcNow, HasConverted);
+                _logger.LogWarning("Unit Converter received invalid numeric input: '{InputValue}'", InputValue);
                 return;
             }
 
@@ -82,12 +78,13 @@ namespace blank.Pages.MATH.UC
 
                 default:
                     HasConverted = false;
+                    _logger.LogWarning("Unit Converter received unknown ConversionType: '{ConversionType}'", ConversionType);
                     return;
             }
 
             HasConverted = true;
-             // Logger
-            _logger.LogInformation("POST: Logger for HasConverted: {HasConverted}", HasConverted);
+            _logger.LogInformation("Converted {Input} {From} to {Result} {To}", parsedValue, FromUnitLabel, ConvertedValue, ToUnitLabel);
+
         }
     }
 }

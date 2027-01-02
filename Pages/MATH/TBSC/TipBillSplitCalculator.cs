@@ -29,9 +29,7 @@ namespace blank.Pages.MATH.TBSC
         public void OnGet()
         {
             HasCalculated = false; 
-
-            // Log standard page load
-            _logger.LogInformation("Tip Bill Split Calculator app visited at {Timestamp}.", DateTime.UtcNow);
+            _logger.LogInformation("Tip Bill Split Calculator app visited.");
         }
 
         public void OnPost()
@@ -39,9 +37,8 @@ namespace blank.Pages.MATH.TBSC
             if (!BillAmount.HasValue || BillAmount.Value <= 0 || NumberOfPeople < 1)
             {
                 HasCalculated = false;
-            
-                // Log standard page load
-                _logger.LogInformation("Tip Bill Split Calculator app visited at {Timestamp} with HasCalculated: {HasCalculated}", DateTime.UtcNow, HasCalculated);
+                _logger.LogWarning("Tip Bill Split validation failed: BillAmount={BillAmount}, NumberOfPeople={NumberOfPeople}, HasCalculated={HasCalculated}",
+                        BillAmount, NumberOfPeople, HasCalculated);
                 return;
             }
 
@@ -50,8 +47,9 @@ namespace blank.Pages.MATH.TBSC
             CostPerPerson = System.Math.Round(TotalBill / NumberOfPeople, 2);
             HasCalculated = true;
             
-            // Logger
-            _logger.LogInformation("POST: Logger for TipAmount: {TipAmount}, TotalBill: {TotalBill}, CostPerPerson: {CostPerPerson}  HasCalculated: {HasCalculated}", TipAmount, TotalBill, CostPerPerson, HasCalculated);
+            _logger.LogInformation("Tip Bill Split calculated: BillAmount={BillAmount}, TipPercent={TipPercent}%, People={NumberOfPeople}," 
+            + "TipAmount={TipAmount}, TotalBill={TotalBill}, CostPerPerson={CostPerPerson}",
+            + BillAmount.Value, TipPercent, NumberOfPeople, TipAmount, TotalBill, CostPerPerson);
         }
 
     }

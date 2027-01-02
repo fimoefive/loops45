@@ -43,9 +43,7 @@ namespace blank.Pages.MATH.APC
         public void OnGet()
         {
             HasCalculated = false;
-            
-            // Log standard page load
-            _logger.LogInformation("Area Perimeter Calculator app visited at {Timestamp} with HasCalculated: {HasCalculated}", DateTime.UtcNow, HasCalculated);
+            _logger.LogInformation("Area Perimeter Calculator app with HasCalculated: {HasCalculated}", HasCalculated);
         }
 
         public void OnPost()
@@ -58,6 +56,14 @@ namespace blank.Pages.MATH.APC
                         Area = System.Math.PI * System.Math.Pow(Radius.Value, 2);
                         Perimeter = 2 * System.Math.PI * Radius.Value;
                         HasCalculated = true;
+
+                        _logger.LogInformation("Circle calculated: Radius={Radius}, Area={Area:F2}, Circumference={Perimeter:F2}, HasCalculated={HasCalculated}",
+                                Radius.Value, Area, Perimeter, HasCalculated); 
+                    }
+                    else
+                    {
+                        HasCalculated = false;
+                        _logger.LogWarning("Circle validation failed: Radius={Radius}, HasCalculated={HasCalculated}", Radius, HasCalculated);
                     }
                     break;
 
@@ -67,6 +73,15 @@ namespace blank.Pages.MATH.APC
                         Area = Length.Value * Width.Value;
                         Perimeter = 2 * (Length.Value + Width.Value);
                         HasCalculated = true;
+
+                        _logger.LogInformation("Rectangle calculated: Length={Length}, Width={Width}, Area={Area:F2}, Perimeter={Perimeter:F2}, HasCalculated={HasCalculated}",
+                                Length.Value, Width.Value, Area, Perimeter, HasCalculated);
+                    }
+                    else
+                    {
+                        HasCalculated = false;
+                        _logger.LogWarning("Rectangle validation failed: Length={Length}, Width={Width}, HasCalculated={HasCalculated}", 
+                        Length, Width, HasCalculated);
                     }
                     break;
 
@@ -77,6 +92,15 @@ namespace blank.Pages.MATH.APC
                         Area = 0.5 * Base.Value * Height.Value;
                         Perimeter = Base.Value + SideB.Value + SideC.Value;
                         HasCalculated = true;
+                        _logger.LogInformation("Triangle calculated: Base={Base}, Height={Height}, SideB={SideB}, SideC={SideC}, Area={Area:F2}, Perimeter={Perimeter:F2}, HasCalculated={HasCalculated}",
+                                Base.Value, Height.Value, SideB.Value, SideC.Value, Area, Perimeter, HasCalculated);
+                    }
+                    else 
+                    {
+                        HasCalculated = false;
+                            _logger.LogWarning(
+                                "Triangle validation failed: Base={Base}, Height={Height}, SideB={SideB}, SideC={SideC}, HasCalculated={HasCalculated}",
+                                Base, Height, SideB, SideC, HasCalculated);
                     }
                     break;
             }
